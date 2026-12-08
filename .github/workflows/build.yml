@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cargo install --locked --git https://github.com/arismoko/horizon cargo-horizon-mod
-      - run: cargo horizon-mod new --template wasm luna_visuals
+      - run: cargo horizon-mod new luna_visuals --template wasm
       - run: |
           unzip -o luna_visuals_hmod.zip -d /tmp/lv
           cp /tmp/lv/luna_visuals_hmod/src/lib.rs luna_visuals/src/lib.rs
