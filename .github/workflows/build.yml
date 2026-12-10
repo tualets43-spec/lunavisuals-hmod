@@ -1,0 +1,21 @@
+name: Build .smod
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install the Sunrise mod tool
+        run: cargo install --locked --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
+      - name: Check
+        run: cargo sunrise-mod check
+      - name: Build
+        run: cargo sunrise-mod build --update-lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luna_visuals-smod
+          path: target/sunrise-mod/*.smod
