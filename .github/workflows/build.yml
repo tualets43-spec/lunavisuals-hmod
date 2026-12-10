@@ -1,19 +1,19 @@
-name: build-hmod
+name: build-smod
 on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cargo install --locked --git https://github.com/arismoko/horizon cargo-horizon-mod
-      - run: cargo horizon-mod new luna_visuals --template wasm --horizon 4dc6455d4a6773224792eb1f121a9b939dff3170
+      - run: cargo install --locked --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
+      - run: cargo sunrise-mod new luna_visuals --template native
       - run: |
-          unzip -o luna_visuals_hmod.zip -d /tmp/lv
-          cp /tmp/lv/luna_visuals_hmod/src/lib.rs luna_visuals/src/lib.rs
-          cp -r /tmp/lv/luna_visuals_hmod/assets luna_visuals/
+          unzip -o luna_visuals_smod.zip -d /tmp/lv
+          cp "$(find /tmp/lv -name lib.rs | head -1)" luna_visuals/src/lib.rs
+          cp -r "$(find /tmp/lv -type d -name assets | head -1)" luna_visuals/
       - working-directory: luna_visuals
-        run: cargo horizon-mod build --wasm
+        run: cargo sunrise-mod build
       - uses: actions/upload-artifact@v4
         with:
-          name: luna_visuals_hmod
-          path: luna_visuals/target/horizon-mod/*.hmod
+          name: luna_visuals_smod
+          path: luna_visuals/target/sunrise-mod/*.smod
